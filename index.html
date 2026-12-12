@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCRMS | Smart Campus Resource Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="./index.html" class="logo" style="text-decoration: none;">🏛 SCRMS Portal</a>
+        <nav class="nav-links">
+            <a href="./index.html" class="active-link">Home</a>
+            <a href="./resources.html">Resources</a>
+            <a href="./reservations.html">My Reservations</a>
+            <a href="./architecture.html">System Architecture</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Smart Campus Resource Management System</h1>
+        <p>Centralized, real-time university asset booking platform designed for seamless campus scheduling across study spaces, labs, and AV equipment.</p>
+        <div class="arch-badges">
+            <span class="badge">Presentation: React / HTML5</span>
+            <span class="badge">Application Tier: Node.js API</span>
+            <span class="badge">Database Tier: PostgreSQL</span>
+            <span class="badge">Cloud Hosted: AWS</span>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Campus Assets</h3>
+                <div class="value" id="stat-total">6</div>
+                <div class="subtext">Across 4 campus buildings</div>
+            </div>
+            <div class="stat-card">
+                <h3>Available Now</h3>
+                <div class="value" id="stat-available" style="color: var(--success-text);">4</div>
+                <div class="subtext">Ready for instant check-in</div>
+            </div>
+            <div class="stat-card">
+                <h3>Currently Booked</h3>
+                <div class="value" id="stat-booked" style="color: var(--busy-text);">2</div>
+                <div class="subtext">Active student &amp; faculty sessions</div>
+            </div>
+            <div class="stat-card">
+                <h3>System Uptime</h3>
+                <div class="value">99.98%</div>
+                <div class="subtext">AWS Multi-AZ deployment</div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>How Campus Scheduling Works</h2>
+                <p>Reserve verified university rooms and hardware in three quick steps.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3>Filter Live Inventory</h3>
+                        <p>Search by asset category, building location, or equipment specs to find open resources.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3>Lock Your Time Slot</h3>
+                        <p>Submit a booking request with instant conflict validation backed by PostgreSQL transactions.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3>Check In &amp; Release</h3>
+                        <p>Tap your university ID at the room reader or AV desk, and release early when finished.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls" id="resources">
+            <div>
+                <h2>Available Campus Resources</h2>
+            </div>
+
+      <div class="resource-grid">
+        <div class="resource-card">
+          <span class="badge">Collaboration Room</span>
+          <h3>Study Room 204B</h3>
+          <p>Capacity: 6 • 65" Smart Display &amp; Whiteboard</p>
+          <p>Location: Library, 2nd Floor</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Collaboration Room</span>
+          <h3>Group Pod 112A</h3>
+          <p>Capacity: 4 • Dual HDMI &amp; Acoustic Glass</p>
+          <p>Location: Student Commons, 1st Floor</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Hardware Lab</span>
+          <h3>Networking Bench 03</h3>
+          <p>Cisco Switch/Router Rack • Dual Monitors</p>
+          <p>Location: Tech Building, Room 310</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Hardware Lab</span>
+          <h3>Embedded Systems Station 07</h3>
+          <p>Oscilloscope, Logic Analyzer &amp; Workstation</p>
+          <p>Location: Engineering Wing, Room 105</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Media Equipment</span>
+          <h3>4K Camcorder Kit</h3>
+          <p>Sony 4K Camera, Tripod, Shotgun Mic &amp; SD Card</p>
+          <p>Pickup: Media Services Desk</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Media Equipment</span>
+          <h3>Podcast Audio Bundle</h3>
+          <p>4-Channel Interface, Condenser Mics &amp; Boom Arms</p>
+          <p>Pickup: Media Services Desk</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+      </div>
+    </section>
+
+            </div>
+        </section>
+
+        <section class="resource-grid" id="resource-grid"></section>
+
+        <section class="bookings-section" id="reservations">
+            <h2>My Active Reservations</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource Name</th>
+                        <th>Category</th>
+                        <th>Reserved By</th>
+                        <th>Time Slot</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-tbody"></tbody>
+            </table>
+        </section>
+
+        <section class="info-grid" id="system-info">
+            <div class="info-card">
+                <h3>Platform Architecture Overview</h3>
+                <ul class="info-list">
+                    <li><strong>Presentation Tier:</strong> Responsive React &amp; HTML5 interface with live client-side filtering and instant state updates.</li>
+                    <li><strong>Application Tier:</strong> RESTful Node.js &amp; Express API handling role-based SSO authentication and conflict detection.</li>
+                    <li><strong>Database Tier:</strong> Normalized PostgreSQL relational schema enforcing row-level locks to prevent double bookings.</li>
+                    <li><strong>Cloud Infrastructure:</strong> Containerized services hosted on AWS ECS with automated backups and CloudWatch monitoring.</li>
+                </ul>
+            </div>
+            <div class="info-card" id="policies">
+                <h3>Campus Booking Policies &amp; Support</h3>
+                <ul class="info-list">
+                    <li><strong>Daily Time Limits:</strong> Study spaces may be booked for up to 3 hours per day; specialized labs allow 4-hour blocks.</li>
+                    <li><strong>15-Minute Grace Period:</strong> Reservations not claimed within 15 minutes of start time automatically return to the public pool.</li>
+                    <li><strong>AV Equipment Pickup:</strong> Camera kits and projectors are checked out at Media Center Desk (Room 112) with a valid student ID.</li>
+                    <li><strong>Technical Help Desk:</strong> For room access or hardware issues, contact IT Support at ext. 4400 or helpdesk@campus.edu.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal">
+            <h2 id="modal-title">Reserve Resource</h2>
+            <form id="booking-form">
+                <input type="hidden" id="modal-resource-id">
+                <div class="form-group">
+                    <label for="student-name">Student / Faculty Name</label>
+                    <input type="text" id="student-name" placeholder="e.g., Alex Rivera" required>
+                </div>
+                <div class="form-group">
+                    <label for="time-slot">Select Time Slot</label>
+                    <select id="time-slot">
+                        <option value="2:00 PM - 4:00 PM">2:00 PM - 4:00 PM (Today)</option>
+                        <option value="4:00 PM - 6:00 PM">4:00 PM - 6:00 PM (Today)</option>
+                        <option value="9:00 AM - 11:00 AM">9:00 AM - 11:00 AM (Tomorrow)</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-book" style="width: auto; padding: 0.6rem 1.25rem;">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        SCRMS v1.0 &bull; Smart Campus Resource Management System &bull; University IT Services
+    </footer>
+
+    <script>
+        const resources = [
+            { id: 1, name: "Main Library Study Pod A", category: "Study Space", details: "Floor 2 • Capacity: 4 • Whiteboard & HDMI Display", status: "available" },
+            { id: 2, name: "Robotics & IoT Lab Bench 03", category: "Lab", details: "Engineering Hall 104 • Oscilloscope & Soldering Station", status: "booked" },
+            { id: 3, name: "Sony 4K Cinema Camera Kit", category: "AV Equipment", details: "Media Center Desk • Includes Tripod & Wireless Mic", status: "available" },
+            { id: 4, name: "Collaborative Conference Room B", category: "Study Space", details: "Student Union 302 • Capacity: 10 • Zoom Room Ready", status: "available" },
+            { id: 5, name: "GPU Compute Workstation #2", category: "Lab", details: "CS Building 210 • Dual RTX 4090 • Linux / CUDA", status: "booked" },
+            { id: 6, name: "Epson Ultra-Short Throw Projector", category: "AV Equipment", details: "AV Cage B • 4000 Lumens • Portable Screen Included", status: "available" }
+        ];
+
+        let bookings = [
+            { resourceId: 2, name: "Robotics & IoT Lab Bench 03", category: "Lab", user: "Maya Lin", slot: "1:00 PM - 3:00 PM" },
+            { resourceId: 5, name: "GPU Compute Workstation #2", category: "Lab", user: "Jordan Vance", slot: "2:00 PM - 5:00 PM" }
+        ];
+
+        let currentFilter = 'All';
+
+        function renderResources() {
+            const grid = document.getElementById('resource-grid');
+            const query = document.getElementById('search-input').value.toLowerCase();
+
+            const filtered = resources.filter(r => {
+                const matchesCategory = currentFilter === 'All' || r.category === currentFilter;

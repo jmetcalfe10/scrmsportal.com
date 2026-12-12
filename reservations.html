@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations | SCRMS Portal</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header>
+        <a href="./index.html" class="logo" style="text-decoration: none;">🏛 SCRMS Portal</a>
+        <nav class="nav-links">
+            <a href="./index.html">Home</a>
+            <a href="./resources.html">Resources</a>
+            <a href="./reservations.html" class="active-link">My Reservations</a>
+            <a href="./architecture.html">System Architecture</a>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <div class="page-banner-inner">
+            <h1>My Reservations</h1>
+            <p>View your scheduled campus rooms and equipment, or release a booking early.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="bookings-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
+                <h2 style="margin-bottom: 0;">Active Bookings</h2>
+                <a href="./resources.html" class="btn-book" style="width: auto; text-decoration: none; padding: 0.5rem 1rem;">+ New Reservation</a>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource Name</th>
+                        <th>Category</th>
+                        <th>Reserved By</th>
+                        <th>Time Slot</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-tbody"></tbody>
+            </table>
+        </section>
+
+        <section class="info-card">
+            <h3>Check-In &amp; Cancellation Reminders</h3>
+            <ul class="info-list">
+                <li><strong>15-Minute Grace Period:</strong> Please tap your student ID at the room reader within 15 minutes of your start time.</li>
+                <li><strong>Early Release:</strong> If you finish using a room or lab bench early, click <strong>Release</strong> above so other students can book it.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        SCRMS v1.0 &bull; Smart Campus Resource Management System &bull; University IT Services
+    </footer>
+
+    <script>
+        const defaultResources = [
+            { id: 1, name: "Main Library Study Pod A", category: "Study Space", details: "Floor 2 • Capacity: 4 • Whiteboard & HDMI Display", status: "available" },
+            { id: 2, name: "Robotics & IoT Lab Bench 03", category: "Lab", details: "Engineering Hall 104 • Oscilloscope & Soldering Station", status: "booked" },
+            { id: 3, name: "Sony 4K Cinema Camera Kit", category: "AV Equipment", details: "Media Center Desk • Includes Tripod & Wireless Mic", status: "available" },
+            { id: 4, name: "Collaborative Conference Room B", category: "Study Space", details: "Student Union 302 • Capacity: 10 • Zoom Room Ready", status: "available" },
+            { id: 5, name: "GPU Compute Workstation #2", category: "Lab", details: "CS Building 210 • Dual RTX 4090 • Linux / CUDA", status: "booked" },
+            { id: 6, name: "Epson Ultra-Short Throw Projector", category: "AV Equipment", details: "AV Cage B • 4000 Lumens • Portable Screen Included", status: "available" }
+        ];
+
+        const defaultBookings = [
+            { resourceId: 2, name: "Robotics & IoT Lab Bench 03", category: "Lab", user: "Maya Lin", slot: "1:00 PM - 3:00 PM" },
+            { resourceId: 5, name: "GPU Compute Workstation #2", category: "Lab", user: "Jordan Vance", slot: "2:00 PM - 5:00 PM" }
+        ];
+
+        let resources = JSON.parse(localStorage.getItem('scrms_resources')) || defaultResources;
+        let bookings = JSON.parse(localStorage.getItem('scrms_bookings')) || defaultBookings;
+
+        function renderBookings() {
+            const tbody = document.getElementById('bookings-tbody');
+            if (bookings.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 2rem;">No active reservations. <a href="./resources.html">Browse available resources</a> to book one.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = bookings.map((b, index) => `
+                <tr>
+                    <td><strong>${b.name}</strong></td>
+                    <td>${b.category}</td>
+                    <td>${b.user}</td>
+                    <td>${b.slot}</td>
+                    <td><button class="btn-cancel" onclick="cancelBooking(${index})">Release</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function cancelBooking(index) {
+            const booking = bookings[index];
+            const resource = resources.find(r => r.id === booking.resourceId);
+            if (resource) resource.status = 'available';
+            bookings.splice(index, 1);
+
+            localStorage.setItem('scrms_resources', JSON.stringify(resources));
+            localStorage.setItem('scrms_bookings', JSON.stringify(bookings));
+
+            renderBookings();
+        }
+
+        renderBookings();
+    </script>
+</body>
+</html>

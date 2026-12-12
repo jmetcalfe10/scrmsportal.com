@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources | SCRMS Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Shared Top Navigation -->
+  <header>
+        <a href="./index.html" class="logo" style="text-decoration: none;">🏛 SCRMS Portal</a>
+        <nav class="nav-links">
+      <a href="index.html" >Home</a>
+      <a href="resources.html" class="active-link">Resources</a>
+      <a href="reservations.html" > My Reservations</a>
+      <a href="architecture.html" >System Architecture</a>
+  </header>
+
+  <main>
+    <!-- 1. Campus Resources Directory -->
+    <section id="campus-resources" class="portal-section">
+      <div class="section-header-row">
+        <div>
+          <h2>Campus Resources Directory</h2>
+          <p class="section-subtitle">
+            Browse available study rooms, networking hardware labs, and media kits across campus.
+          </p>
+        </div>
+        <a href="index.html#reserve-resource" class="btn-primary">+ Book a Resource</a>
+      </div>
+
+      <div class="resource-grid">
+        <div class="resource-card">
+          <span class="badge">Collaboration Room</span>
+          <h3>Study Room 204B</h3>
+          <p>Capacity: 6 • 65" Smart Display &amp; Whiteboard</p>
+          <p>Location: Library, 2nd Floor</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Collaboration Room</span>
+          <h3>Group Pod 112A</h3>
+          <p>Capacity: 4 • Dual HDMI &amp; Acoustic Glass</p>
+          <p>Location: Student Commons, 1st Floor</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Hardware Lab</span>
+          <h3>Networking Bench 03</h3>
+          <p>Cisco Switch/Router Rack • Dual Monitors</p>
+          <p>Location: Tech Building, Room 310</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Hardware Lab</span>
+          <h3>Embedded Systems Station 07</h3>
+          <p>Oscilloscope, Logic Analyzer &amp; Workstation</p>
+          <p>Location: Engineering Wing, Room 105</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Media Equipment</span>
+          <h3>4K Camcorder Kit</h3>
+          <p>Sony 4K Camera, Tripod, Shotgun Mic &amp; SD Card</p>
+          <p>Pickup: Media Services Desk</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+
+        <div class="resource-card">
+          <span class="badge">Media Equipment</span>
+          <h3>Podcast Audio Bundle</h3>
+          <p>4-Channel Interface, Condenser Mics &amp; Boom Arms</p>
+          <p>Pickup: Media Services Desk</p>
+          <a href="index.html#reserve-resource" class="btn-primary">Reserve</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Resource Usage Policies -->
+    <section id="usage-policies" class="portal-section">
+      <h2>Resource Usage Policies</h2>
+      <p class="section-subtitle">Guidelines for fair scheduling and equipment care across campus facilities.</p>
+      <div class="reminders-card">
+        <h3>Booking &amp; Access Rules</h3>
+        <ul>
+          <li><strong>Maximum Duration:</strong> Study rooms and lab benches can be reserved for up to 3 hours per session.</li>
+          <li><strong>ID Badge Check-In:</strong> Tap your student ID at the room reader within 15 minutes of your start time to keep your slot active.</li>
+          <li><strong>Equipment Return:</strong> Media kits must be checked back in at the Media Services Desk before your reservation window ends.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Three-Tier System Architecture -->
+    <section id="system-architecture" class="portal-section">
+      <h2>System Architecture Overview</h2>
+      <p class="section-subtitle">
+        SCRMS uses a cloud-native three-tier architecture designed for high availability, role-based access, and conflict-free scheduling.
+      </p>
+
+      <div class="arch-grid">
+        <div class="arch-tier">
+          <span class="badge">Tier 1</span>
+          <h3>Presentation Tier</h3>
+          <p>Responsive web portal built with semantic HTML5, CSS3, and vanilla JavaScript for desktop and mobile browsers.</p>
+          <ul>
+            <li>Role-based views for Students, Faculty, and Lab Admins</li>
+            <li>Real-time availability and active booking tables</li>
+          </ul>
+        </div>
+
+        <div class="arch-tier">
+          <span class="badge">Tier 2</span>
+          <h3>Application Tier</h3>
+          <p>RESTful API service powered by Node.js and Express handling authentication, business rules, and notifications.</p>
+          <ul>
+            <li>Campus SSO &amp; JWT session validation</li>
+            <li>Automated 15-minute grace period and auto-release checks</li>
+          </ul>
+        </div>
+
+        <div class="arch-tier">
+          <span class="badge">Tier 3</span>
+          <h3>Data Tier</h3>
+          <p>PostgreSQL relational database storing user accounts, resource inventories, and time-slot records.</p>
+          <ul>
+            <li>ACID-compliant transactions to prevent double bookings</li>
+            <li>Automated daily backups and audit logging</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Technical Stack Summary Table -->
+    <section id="tech-stack" class="portal-section">
+      <h2>Platform Technical Stack</h2>
+      <p class="section-subtitle">Core technologies and protocols powering each layer of the SCRMS platform.</p>
+
+      <div class="table-container">
+        <table class="bookings-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Technology</th>
+              <th>Primary Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frontend Interface</td>
+              <td>HTML5, CSS3, JavaScript</td>
+              <td>User dashboard, resource filtering, and reservation forms</td>
+            </tr>
+            <tr>
+              <td>Backend API</td>
+              <td>Node.js, Express</td>
+              <td>Request routing, role-based access control, and booking validation</td>
+            </tr>
+            <tr>
+              <td>Database</td>
+              <td>PostgreSQL</td>
+              <td>Relational storage for resources, schedules, and check-in logs</td>
+            </tr>
+            <tr>
+              <td>Access Control</td>
+              <td>RFID Reader Integration &amp; REST Webhooks</td>
+              <td>Verifies student ID taps at room doors and triggers auto-release</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
